@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Victorian Tarot · Bộ bài thời Victoria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="vignette"></div>
+    <div class="app">
+      <header class="masthead">
+        <div class="crest">VR</div>
+        <p class="eyebrow">London · 1837–1901</p>
+        <h1>Victorian Tarot</h1>
+        <p class="subtitle">
+          Bộ bài 78 lá lấy cảm hứng từ thẩm mỹ, nghi lễ và đời sống Anh thời Nữ hoàng Victoria:
+          phòng khách tối đèn, vườn hồng, xe ngựa, và những biểu tượng cổ điển được khắc lại bằng mực nâu vàng.
+        </p>
+      </header>
+
+      <nav class="nav">
+        <button type="button" class="active" data-panel="reading">Rút bài</button>
+        <button type="button" data-panel="gallery">78 lá</button>
+        <button type="button" data-panel="about">Về bộ bài</button>
+      </nav>
+
+      <section class="panel active" id="reading">
+        <div class="parlour">
+          <aside class="sidebar">
+            <h2>Phòng khách</h2>
+            <label for="question">Câu hỏi của bạn</label>
+            <textarea id="question" placeholder="Ví dụ: Tôi nên bước tiếp thế nào trong công việc?"></textarea>
+            <label for="spread">Kiểu trải bài</label>
+            <select id="spread"></select>
+            <p class="hint">
+              Một lá cho thông điệp trong ngày. Ba lá cho quá khứ, hiện tại, tương lai.
+              Thập tự năm lá cho một câu hỏi cần nhìn nhiều phía.
+            </p>
+            <div class="actions">
+              <button class="btn primary" type="button" id="draw-btn">Xào & rút</button>
+              <button class="btn" type="button" id="reset-btn">Thu bài</button>
+            </div>
+          </aside>
+          <div class="stage">
+            <h2>Bàn trải bài</h2>
+            <div class="table" id="table"></div>
+            <div class="reading" id="reading-notes"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="gallery">
+        <div class="stage">
+          <h2 class="section-title">Toàn bộ 78 lá</h2>
+          <div class="gallery-toolbar">
+            <input id="search" type="text" placeholder="Tìm lá bài..." />
+            <select id="filter">
+              <option value="all">Tất cả</option>
+              <option value="major">Ẩn chính</option>
+              <option value="wands">Gậy</option>
+              <option value="cups">Cốc</option>
+              <option value="swords">Kiếm</option>
+              <option value="pentacles">Tiền</option>
+            </select>
+            <p class="hint" id="gallery-count"></p>
+          </div>
+          <div class="gallery" id="gallery-grid"></div>
+        </div>
+      </section>
+
+      <section class="panel about" id="about">
+        <div class="stage">
+          <h2>Bộ bài thời Victoria</h2>
+          <p>
+            Tarot thời Victoria không phải một bộ bài duy nhất, mà là một nhóm bộ bài lấy cảm hứng từ
+            thẩm mỹ, điêu khắc, văn hóa và bối cảnh xã hội Anh thế kỷ XIX. Chúng thường giữ cấu trúc
+            78 lá truyền thống, nhưng biến tấu mạnh về màu sắc, trang phục và chủ đề.
+          </p>
+          <p>
+            Bộ bài này giữ đủ 22 lá Ẩn chính và 56 lá Ẩn phụ. Mỗi lá có tên cổ điển, tên gợi thời Victoria,
+            từ khóa, nghĩa xuôi và nghĩa ngược. Hình ảnh được dựng theo lối khắc họa: khung vàng, giấy ngà,
+            hoa hồng, và các cảnh như buổi gọi hồn, xe ngựa, tang lễ, tiệc vườn.
+          </p>
+          <ul>
+            <li>Ẩn chính: 22 lá, từ Kẻ Khờ đến Thế Giới.</li>
+            <li>Ẩn phụ: Gậy, Cốc, Kiếm, Tiền — mỗi bộ 14 lá.</li>
+            <li>Cung bài: Người Hầu, Kỵ Sĩ, Phu Nhân, Quý Ông.</li>
+            <li>Lá có thể xuất hiện xuôi hoặc ngược khi rút.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="footer">Victorian Tarot · 78 lá · dùng để chiêm nghiệm, không thay cho lời khuyên chuyên môn</p>
+    </div>
+
+    <div class="modal" id="modal">
+      <div class="detail" id="detail"></div>
+    </div>
+
+    <script src="js/deck.js"></script>
+    <script src="js/art.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
